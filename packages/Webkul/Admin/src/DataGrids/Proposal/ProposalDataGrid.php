@@ -154,10 +154,10 @@ class ProposalDataGrid extends DataGrid
     public function prepareMassActions(): void
     {
         $this->addMassAction([
-            'type'   => 'delete',
-            'label'  => trans('admin::app.proposals.index.datagrid.mass-delete'),
-            'action' => route('admin.proposals.mass_delete'),
+            'icon'   => 'icon-delete',
+            'title'  => trans('admin::app.proposals.index.datagrid.delete'),
             'method' => 'POST',
+            'url'    => route('admin.proposals.mass_delete'),
         ]);
     }
 }
