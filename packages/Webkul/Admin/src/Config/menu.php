@@ -93,13 +93,24 @@ return [
     ],
 
     /**
+     * Proposals.
+     */
+    [
+        'key' => 'proposals',
+        'name' => 'admin::app.layouts.proposals',
+        'route' => 'admin.proposals.index',
+        'sort' => 5,
+        'icon-class' => 'icon-activity',
+    ],
+
+    /**
      * Activities.
      */
     [
         'key' => 'activities',
         'name' => 'admin::app.layouts.activities',
         'route' => 'admin.activities.index',
-        'sort' => 5,
+        'sort' => 6,
         'icon-class' => 'icon-activity',
     ],
 

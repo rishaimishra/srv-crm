@@ -149,6 +149,37 @@ return [
     ],
 
     [
+        'key' => 'proposals',
+        'name' => 'admin::app.acl.proposals',
+        'route' => 'admin.proposals.index',
+        'sort' => 4,
+    ], [
+        'key' => 'proposals.create',
+        'name' => 'admin::app.acl.create',
+        'route' => ['admin.proposals.create', 'admin.proposals.store'],
+        'sort' => 1,
+    ], [
+        'key' => 'proposals.view',
+        'name' => 'admin::app.acl.view',
+        'route' => 'admin.proposals.view',
+        'sort' => 2,
+    ], [
+        'key' => 'proposals.edit',
+        'name' => 'admin::app.acl.edit',
+        'route' => ['admin.proposals.edit', 'admin.proposals.update'],
+        'sort' => 3,
+    ], [
+        'key' => 'proposals.print',
+        'name' => 'admin::app.acl.print',
+        'route' => 'admin.proposals.print',
+        'sort' => 4,
+    ], [
+        'key' => 'proposals.delete',
+        'name' => 'admin::app.acl.delete',
+        'route' => ['admin.proposals.delete', 'admin.proposals.mass_delete'],
+        'sort' => 5,
+    ],
+    [
         'key' => 'activities',
         'name' => 'admin::app.acl.activities',
         'route' => 'admin.activities.index',

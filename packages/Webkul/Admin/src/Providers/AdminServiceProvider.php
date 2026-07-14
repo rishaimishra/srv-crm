@@ -19,6 +19,7 @@ use Webkul\Contact\Models\Person;
 use Webkul\Invoice\Models\Invoice;
 use Webkul\Lead\Models\Lead;
 use Webkul\Product\Models\Product;
+use Webkul\Proposals\Models\Proposal;
 use Webkul\Quote\Models\Quote;
 use Webkul\Warehouse\Models\Warehouse;
 
@@ -61,6 +62,7 @@ class AdminServiceProvider extends ServiceProvider
             'products' => Product::class,
             'quotes' => Quote::class,
             'invoices' => Invoice::class,
+            'proposals' => Proposal::class,
             'warehouses' => Warehouse::class,
         ]);
 

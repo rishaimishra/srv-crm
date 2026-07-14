@@ -22,6 +22,7 @@ return [
         Webkul\WebForm\Providers\ModuleServiceProvider::class,
         Webkul\DataTransfer\Providers\ModuleServiceProvider::class,
         Webkul\Invoice\Providers\ModuleServiceProvider::class,
+        Webkul\Proposals\Providers\ModuleServiceProvider::class,
     ],
 
     'register_route_models' => true,

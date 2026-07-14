@@ -79,7 +79,8 @@
             "Webkul\\Warehouse\\": "packages/Webkul/Warehouse/src",
             "Webkul\\WebForm\\": "packages/Webkul/WebForm/src",
             "Webkul\\Automation\\": "packages/Webkul/Automation/src",
-            "Webkul\\Invoice\\": "packages/Webkul/Invoice/src"
+            "Webkul\\Invoice\\": "packages/Webkul/Invoice/src",
+            "Webkul\\Proposals\\": "packages/Webkul/Proposals/src"
         }
     },
     "autoload-dev": {

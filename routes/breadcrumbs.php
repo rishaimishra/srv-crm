@@ -68,6 +68,30 @@ Breadcrumbs::for('invoices.edit', function (BreadcrumbTrail $trail, $invoice) {
     $trail->push(trans('admin::app.invoices.edit.title'), route('admin.invoices.edit', $invoice->id));
 });
 
+// Dashboard > Proposals
+Breadcrumbs::for('proposals', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard');
+    $trail->push(trans('admin::app.layouts.proposals'), route('admin.proposals.index'));
+});
+
+// Dashboard > Proposals > Create Proposal
+Breadcrumbs::for('proposals.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('proposals');
+    $trail->push(trans('admin::app.proposals.create.title'), route('admin.proposals.create'));
+});
+
+// Dashboard > Proposals > Edit Proposal
+Breadcrumbs::for('proposals.edit', function (BreadcrumbTrail $trail, $proposal) {
+    $trail->parent('proposals');
+    $trail->push(trans('admin::app.proposals.edit.title'), route('admin.proposals.edit', $proposal->id));
+});
+
+// Dashboard > Proposals > View Proposal
+Breadcrumbs::for('proposals.view', function (BreadcrumbTrail $trail, $proposal) {
+    $trail->parent('proposals');
+    $trail->push('#'.$proposal->id, route('admin.proposals.view', $proposal->id));
+});
+
 // Mail
 Breadcrumbs::for('mail', function (BreadcrumbTrail $trail) {
     $trail->parent('dashboard');

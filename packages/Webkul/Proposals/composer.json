@@ -1,0 +1,17 @@
+{
+    "name": "webkul/proposals",
+    "description": "Proposals module for Krayin CRM",
+    "type": "krayin-module",
+    "autoload": {
+        "psr-4": {
+            "Webkul\\Proposals\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\Proposals\\Providers\\ModuleServiceProvider"
+            ]
+        }
+    }
+}
