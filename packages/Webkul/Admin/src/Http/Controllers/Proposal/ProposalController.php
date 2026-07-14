@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Webkul\Admin\DataGrids\Proposal\ProposalDataGrid;
 use Webkul\Admin\Http\Controllers\Controller;
 use Webkul\Contact\Repositories\PersonRepository;
 use Webkul\Core\Traits\PDFHandler;
@@ -27,7 +28,7 @@ class ProposalController extends Controller
     public function index(): View|JsonResponse
     {
         if (request()->ajax()) {
-            return app()->make(\Webkul\Admin\DataGrids\Proposal\ProposalDataGrid::class)->toJson();
+            return app()->make(ProposalDataGrid::class)->toJson();
         }
 
         return view('admin::proposals.index');
@@ -44,12 +45,12 @@ class ProposalController extends Controller
     public function store(): RedirectResponse
     {
         $this->validate(request(), [
-            'subject'      => 'required|string|max:255',
-            'person_id'    => 'required|integer|exists:persons,id',
-            'description'  => 'nullable|string',
+            'subject' => 'required|string|max:255',
+            'person_id' => 'required|integer|exists:persons,id',
+            'description' => 'nullable|string',
             'total_amount' => 'nullable|numeric|min:0',
-            'expired_at'   => 'nullable|date',
-            'content'      => 'nullable|array',
+            'expired_at' => 'nullable|date',
+            'content' => 'nullable|array',
         ]);
 
         Event::dispatch('admin.proposal.create.before', request()->all());
@@ -78,12 +79,12 @@ class ProposalController extends Controller
     public function update(int $id): RedirectResponse
     {
         $this->validate(request(), [
-            'subject'      => 'required|string|max:255',
-            'person_id'    => 'required|integer|exists:persons,id',
-            'description'  => 'nullable|string',
+            'subject' => 'required|string|max:255',
+            'person_id' => 'required|integer|exists:persons,id',
+            'description' => 'nullable|string',
             'total_amount' => 'nullable|numeric|min:0',
-            'expired_at'   => 'nullable|date',
-            'content'      => 'nullable|array',
+            'expired_at' => 'nullable|date',
+            'content' => 'nullable|array',
         ]);
 
         Event::dispatch('admin.proposal.update.before', $id);
@@ -110,7 +111,7 @@ class ProposalController extends Controller
 
         return $this->downloadPDF(
             view('admin::proposals.pdf', compact('proposal'))->render(),
-            'proposal-' . $proposal->id
+            'proposal-'.$proposal->id
         );
     }
 

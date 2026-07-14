@@ -40,70 +40,70 @@ class ProposalDataGrid extends DataGrid
     public function prepareColumns(): void
     {
         $this->addColumn([
-            'index'      => 'id',
-            'label'      => trans('admin::app.proposals.index.datagrid.id'),
-            'type'       => 'integer',
-            'sortable'   => true,
+            'index' => 'id',
+            'label' => trans('admin::app.proposals.index.datagrid.id'),
+            'type' => 'integer',
+            'sortable' => true,
             'filterable' => true,
         ]);
 
         $this->addColumn([
-            'index'      => 'subject',
-            'label'      => trans('admin::app.proposals.index.datagrid.subject'),
-            'type'       => 'string',
-            'sortable'   => true,
+            'index' => 'subject',
+            'label' => trans('admin::app.proposals.index.datagrid.subject'),
+            'type' => 'string',
+            'sortable' => true,
             'filterable' => true,
         ]);
 
         $this->addColumn([
-            'index'      => 'person_name',
-            'label'      => trans('admin::app.proposals.index.datagrid.person'),
-            'type'       => 'string',
-            'sortable'   => true,
-            'filterable' => true,
-            'searchable' => true,
-        ]);
-
-        $this->addColumn([
-            'index'      => 'sales_person',
-            'label'      => trans('admin::app.proposals.index.datagrid.sales-person'),
-            'type'       => 'string',
-            'sortable'   => true,
+            'index' => 'person_name',
+            'label' => trans('admin::app.proposals.index.datagrid.person'),
+            'type' => 'string',
+            'sortable' => true,
             'filterable' => true,
             'searchable' => true,
         ]);
 
         $this->addColumn([
-            'index'      => 'status',
-            'label'      => trans('admin::app.proposals.index.datagrid.status'),
-            'type'       => 'string',
-            'sortable'   => true,
+            'index' => 'sales_person',
+            'label' => trans('admin::app.proposals.index.datagrid.sales-person'),
+            'type' => 'string',
+            'sortable' => true,
             'filterable' => true,
-            'closure'    => fn ($row) => view('admin::proposals.status-badge', ['status' => $row->status])->render(),
+            'searchable' => true,
         ]);
 
         $this->addColumn([
-            'index'      => 'total_amount',
-            'label'      => trans('admin::app.proposals.index.datagrid.total-amount'),
-            'type'       => 'string',
-            'sortable'   => true,
+            'index' => 'status',
+            'label' => trans('admin::app.proposals.index.datagrid.status'),
+            'type' => 'string',
+            'sortable' => true,
             'filterable' => true,
-            'closure'    => fn ($row) => core()->formatBasePrice($row->total_amount, true),
+            'closure' => fn ($row) => view('admin::proposals.status-badge', ['status' => $row->status])->render(),
         ]);
 
         $this->addColumn([
-            'index'      => 'expired_at',
-            'label'      => trans('admin::app.proposals.index.datagrid.expired-at'),
-            'type'       => 'date',
-            'sortable'   => true,
+            'index' => 'total_amount',
+            'label' => trans('admin::app.proposals.index.datagrid.total-amount'),
+            'type' => 'string',
+            'sortable' => true,
+            'filterable' => true,
+            'closure' => fn ($row) => core()->formatBasePrice($row->total_amount, true),
+        ]);
+
+        $this->addColumn([
+            'index' => 'expired_at',
+            'label' => trans('admin::app.proposals.index.datagrid.expired-at'),
+            'type' => 'date',
+            'sortable' => true,
             'filterable' => true,
         ]);
 
         $this->addColumn([
-            'index'      => 'created_at',
-            'label'      => trans('admin::app.proposals.index.datagrid.created-at'),
-            'type'       => 'date',
-            'sortable'   => true,
+            'index' => 'created_at',
+            'label' => trans('admin::app.proposals.index.datagrid.created-at'),
+            'type' => 'date',
+            'sortable' => true,
             'filterable' => true,
         ]);
     }
@@ -112,41 +112,41 @@ class ProposalDataGrid extends DataGrid
     {
         if (bouncer()->hasPermission('proposals.edit')) {
             $this->addAction([
-                'index'  => 'edit',
-                'icon'   => 'icon-edit',
-                'title'  => trans('admin::app.proposals.index.datagrid.edit'),
+                'index' => 'edit',
+                'icon' => 'icon-edit',
+                'title' => trans('admin::app.proposals.index.datagrid.edit'),
                 'method' => 'GET',
-                'url'    => fn ($row) => route('admin.proposals.edit', $row->id),
+                'url' => fn ($row) => route('admin.proposals.edit', $row->id),
             ]);
         }
 
         if (bouncer()->hasPermission('proposals.view')) {
             $this->addAction([
-                'index'  => 'view',
-                'icon'   => 'icon-view',
-                'title'  => trans('admin::app.proposals.index.datagrid.view'),
+                'index' => 'view',
+                'icon' => 'icon-view',
+                'title' => trans('admin::app.proposals.index.datagrid.view'),
                 'method' => 'GET',
-                'url'    => fn ($row) => route('admin.proposals.view', $row->id),
+                'url' => fn ($row) => route('admin.proposals.view', $row->id),
             ]);
         }
 
         if (bouncer()->hasPermission('proposals.print')) {
             $this->addAction([
-                'index'  => 'print',
-                'icon'   => 'icon-print',
-                'title'  => trans('admin::app.proposals.index.datagrid.print'),
+                'index' => 'print',
+                'icon' => 'icon-print',
+                'title' => trans('admin::app.proposals.index.datagrid.print'),
                 'method' => 'GET',
-                'url'    => fn ($row) => route('admin.proposals.print', $row->id),
+                'url' => fn ($row) => route('admin.proposals.print', $row->id),
             ]);
         }
 
         if (bouncer()->hasPermission('proposals.delete')) {
             $this->addAction([
-                'index'  => 'delete',
-                'icon'   => 'icon-delete',
-                'title'  => trans('admin::app.proposals.index.datagrid.delete'),
+                'index' => 'delete',
+                'icon' => 'icon-delete',
+                'title' => trans('admin::app.proposals.index.datagrid.delete'),
                 'method' => 'DELETE',
-                'url'    => fn ($row) => route('admin.proposals.delete', $row->id),
+                'url' => fn ($row) => route('admin.proposals.delete', $row->id),
             ]);
         }
     }
@@ -154,10 +154,10 @@ class ProposalDataGrid extends DataGrid
     public function prepareMassActions(): void
     {
         $this->addMassAction([
-            'icon'   => 'icon-delete',
-            'title'  => trans('admin::app.proposals.index.datagrid.delete'),
+            'icon' => 'icon-delete',
+            'title' => trans('admin::app.proposals.index.datagrid.delete'),
             'method' => 'POST',
-            'url'    => route('admin.proposals.mass_delete'),
+            'url' => route('admin.proposals.mass_delete'),
         ]);
     }
 }

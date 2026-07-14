@@ -13,8 +13,8 @@ class Proposal extends Model implements ProposalContract
     protected $table = 'proposals';
 
     protected $casts = [
-        'content'     => 'array',
-        'expired_at'  => 'datetime',
+        'content' => 'array',
+        'expired_at' => 'datetime',
         'total_amount' => 'decimal:4',
     ];
 
