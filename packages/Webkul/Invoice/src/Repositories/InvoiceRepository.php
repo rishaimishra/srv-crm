@@ -5,7 +5,6 @@ namespace Webkul\Invoice\Repositories;
 use Illuminate\Container\Container;
 use Webkul\Core\Eloquent\Repository;
 use Webkul\Invoice\Contracts\Invoice;
-use Webkul\Invoice\Repositories\InvoiceItemRepository;
 
 class InvoiceRepository extends Repository
 {
@@ -84,6 +83,6 @@ class InvoiceRepository extends Repository
 
         $sequence = $lastInvoice ? (int) substr($lastInvoice->invoice_number, -4) + 1 : 1;
 
-        return "{$prefix}-{$date}-" . str_pad($sequence, 4, '0', STR_PAD_LEFT);
+        return "{$prefix}-{$date}-".str_pad($sequence, 4, '0', STR_PAD_LEFT);
     }
 }
