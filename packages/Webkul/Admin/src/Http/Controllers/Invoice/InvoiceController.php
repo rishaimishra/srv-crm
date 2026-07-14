@@ -4,19 +4,17 @@ namespace Webkul\Admin\Http\Controllers\Invoice;
 
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Event;
 use Illuminate\View\View;
-use Prettus\Repository\Criteria\RequestCriteria;
 use Symfony\Component\HttpFoundation\StreamedResponse;
+use Webkul\Admin\DataGrids\Invoice\InvoiceDataGrid;
 use Webkul\Admin\Http\Controllers\Controller;
 use Webkul\Admin\Http\Requests\MassDestroyRequest;
-use Webkul\Admin\DataGrids\Invoice\InvoiceDataGrid;
 use Webkul\Contact\Repositories\PersonRepository;
 use Webkul\Core\Traits\PDFHandler;
-use Webkul\Invoice\Repositories\InvoiceRepository;
 use Webkul\Invoice\Repositories\InvoiceItemRepository;
+use Webkul\Invoice\Repositories\InvoiceRepository;
 use Webkul\Quote\Repositories\QuoteRepository;
 
 class InvoiceController extends Controller
@@ -49,17 +47,17 @@ class InvoiceController extends Controller
 
         if ($quote) {
             $invoice->fill([
-                'person_id'        => $quote->person_id,
-                'user_id'          => $quote->user_id,
-                'billing_address'  => $quote->billing_address,
+                'person_id' => $quote->person_id,
+                'user_id' => $quote->user_id,
+                'billing_address' => $quote->billing_address,
                 'shipping_address' => $quote->shipping_address,
-                'description'      => $quote->description,
-                'sub_total'        => $quote->sub_total,
-                'tax_amount'       => $quote->tax_amount,
-                'discount_amount'  => $quote->discount_amount,
+                'description' => $quote->description,
+                'sub_total' => $quote->sub_total,
+                'tax_amount' => $quote->tax_amount,
+                'discount_amount' => $quote->discount_amount,
                 'discount_percent' => $quote->discount_percent,
-                'adjustment_amount'=> $quote->adjustment_amount,
-                'grand_total'      => $quote->grand_total,
+                'adjustment_amount' => $quote->adjustment_amount,
+                'grand_total' => $quote->grand_total,
             ]);
         }
 
@@ -71,12 +69,12 @@ class InvoiceController extends Controller
     public function store(): RedirectResponse|JsonResponse
     {
         $this->validate(request(), [
-            'person_id'  => 'required|exists:persons,id',
-            'items'      => 'sometimes|array',
+            'person_id' => 'required|exists:persons,id',
+            'items' => 'sometimes|array',
             'items.*.product_id' => 'sometimes|required|exists:products,id',
-            'items.*.quantity'   => 'sometimes|required|numeric|min:0',
-            'items.*.price'      => 'sometimes|required|numeric|min:0',
-            'items.*.total'      => 'sometimes|required|numeric|min:0',
+            'items.*.quantity' => 'sometimes|required|numeric|min:0',
+            'items.*.price' => 'sometimes|required|numeric|min:0',
+            'items.*.total' => 'sometimes|required|numeric|min:0',
         ]);
 
         Event::dispatch('invoice.create.before');
@@ -97,7 +95,7 @@ class InvoiceController extends Controller
 
         if (request()->ajax()) {
             return response()->json([
-                'data'    => $invoice,
+                'data' => $invoice,
                 'message' => trans('admin::app.invoices.index.create-success'),
             ]);
         }
@@ -117,12 +115,12 @@ class InvoiceController extends Controller
     public function update(int $id): RedirectResponse
     {
         $this->validate(request(), [
-            'person_id'  => 'required|exists:persons,id',
-            'items'      => 'sometimes|array',
+            'person_id' => 'required|exists:persons,id',
+            'items' => 'sometimes|array',
             'items.*.product_id' => 'sometimes|required|exists:products,id',
-            'items.*.quantity'   => 'sometimes|required|numeric|min:0',
-            'items.*.price'      => 'sometimes|required|numeric|min:0',
-            'items.*.total'      => 'sometimes|required|numeric|min:0',
+            'items.*.quantity' => 'sometimes|required|numeric|min:0',
+            'items.*.price' => 'sometimes|required|numeric|min:0',
+            'items.*.total' => 'sometimes|required|numeric|min:0',
         ]);
 
         Event::dispatch('invoice.update.before', $id);
@@ -184,7 +182,7 @@ class InvoiceController extends Controller
 
         return $this->downloadPDF(
             view('admin::invoices.pdf', compact('invoice'))->render(),
-            'Invoice_' . $invoice->invoice_number
+            'Invoice_'.$invoice->invoice_number
         );
     }
 

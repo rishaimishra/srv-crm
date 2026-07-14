@@ -13,10 +13,10 @@ class Invoice extends Model implements InvoiceContract
     protected $table = 'invoices';
 
     protected $casts = [
-        'billing_address'  => 'array',
+        'billing_address' => 'array',
         'shipping_address' => 'array',
-        'due_date'         => 'date',
-        'paid_at'          => 'datetime',
+        'due_date' => 'date',
+        'paid_at' => 'datetime',
     ];
 
     protected $fillable = [

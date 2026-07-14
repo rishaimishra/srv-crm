@@ -1903,8 +1903,7 @@ return [
                 'title' => 'About Lead',
             ],
 
-
-    'quotes' => [
+            'quotes' => [
                 'id' => 'ID',
                 'subject' => 'Subject',
                 'expired-at' => 'Expired At',

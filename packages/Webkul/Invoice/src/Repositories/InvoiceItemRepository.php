@@ -30,7 +30,7 @@ class InvoiceItemRepository extends Repository
         $product = $this->productRepository->find($data['product_id']);
 
         return parent::create(array_merge($data, [
-            'sku'  => $product?->sku,
+            'sku' => $product?->sku,
             'name' => $product?->name ?? ($data['name'] ?? null),
         ]));
     }
@@ -43,7 +43,7 @@ class InvoiceItemRepository extends Repository
             $product = $this->productRepository->find($data['product_id']);
 
             $data = array_merge($data, [
-                'sku'  => $product?->sku ?? $item->sku,
+                'sku' => $product?->sku ?? $item->sku,
                 'name' => $product?->name ?? $item->name,
             ]);
         }
