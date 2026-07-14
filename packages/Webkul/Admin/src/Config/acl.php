@@ -121,7 +121,34 @@ return [
         'name' => 'admin::app.acl.delete',
         'route' => ['admin.mail.delete', 'admin.mail.mass_delete'],
         'sort' => 9,
+    ],     [
+        'key' => 'invoices',
+        'name' => 'admin::app.acl.invoices',
+        'route' => 'admin.invoices.index',
+        'sort' => 4,
     ], [
+        'key' => 'invoices.create',
+        'name' => 'admin::app.acl.create',
+        'route' => ['admin.invoices.create', 'admin.invoices.store'],
+        'sort' => 1,
+    ], [
+        'key' => 'invoices.edit',
+        'name' => 'admin::app.acl.edit',
+        'route' => ['admin.invoices.edit', 'admin.invoices.update'],
+        'sort' => 2,
+    ], [
+        'key' => 'invoices.print',
+        'name' => 'admin::app.acl.print',
+        'route' => 'admin.invoices.print',
+        'sort' => 3,
+    ], [
+        'key' => 'invoices.delete',
+        'name' => 'admin::app.acl.delete',
+        'route' => ['admin.invoices.delete', 'admin.invoices.mass_delete'],
+        'sort' => 4,
+    ],
+
+    [
         'key' => 'activities',
         'name' => 'admin::app.acl.activities',
         'route' => 'admin.activities.index',

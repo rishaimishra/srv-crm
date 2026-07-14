@@ -1,0 +1,17 @@
+{
+    "name": "webkul/invoice",
+    "description": "Invoice module for Krayin CRM",
+    "type": "krayin-module",
+    "autoload": {
+        "psr-4": {
+            "Webkul\\Invoice\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Webkul\\Invoice\\Providers\\ModuleServiceProvider"
+            ]
+        }
+    }
+}

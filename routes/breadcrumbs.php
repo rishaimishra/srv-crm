@@ -50,6 +50,24 @@ Breadcrumbs::for('quotes.edit', function (BreadcrumbTrail $trail, $quote) {
     $trail->push(trans('admin::app.quotes.edit.title'), route('admin.quotes.edit', $quote->id));
 });
 
+// Dashboard > Invoices
+Breadcrumbs::for('invoices', function (BreadcrumbTrail $trail) {
+    $trail->parent('dashboard');
+    $trail->push(trans('admin::app.layouts.invoices'), route('admin.invoices.index'));
+});
+
+// Dashboard > Invoices > Add Invoice
+Breadcrumbs::for('invoices.create', function (BreadcrumbTrail $trail) {
+    $trail->parent('invoices');
+    $trail->push(trans('admin::app.invoices.create.title'), route('admin.invoices.create'));
+});
+
+// Dashboard > Invoices > Edit Invoice
+Breadcrumbs::for('invoices.edit', function (BreadcrumbTrail $trail, $invoice) {
+    $trail->parent('invoices');
+    $trail->push(trans('admin::app.invoices.edit.title'), route('admin.invoices.edit', $invoice->id));
+});
+
 // Mail
 Breadcrumbs::for('mail', function (BreadcrumbTrail $trail) {
     $trail->parent('dashboard');

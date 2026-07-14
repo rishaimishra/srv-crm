@@ -51,6 +51,11 @@ require 'configuration-routes.php';
 require 'help-routes.php';
 
 /**
+ * Invoice routes.
+ */
+require 'invoice-routes.php';
+
+/**
  * Rest routes.
  */
 require 'rest-routes.php';

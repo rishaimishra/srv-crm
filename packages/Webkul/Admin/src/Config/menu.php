@@ -82,6 +82,17 @@ return [
     ],
 
     /**
+     * Invoices.
+     */
+    [
+        'key' => 'invoices',
+        'name' => 'admin::app.layouts.invoices',
+        'route' => 'admin.invoices.index',
+        'sort' => 4,
+        'icon-class' => 'icon-activity',
+    ],
+
+    /**
      * Activities.
      */
     [

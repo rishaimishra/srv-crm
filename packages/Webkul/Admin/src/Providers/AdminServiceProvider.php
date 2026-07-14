@@ -16,6 +16,7 @@ use Webkul\Admin\Http\Middleware\Locale;
 use Webkul\Admin\Http\Middleware\SanitizeUrl;
 use Webkul\Contact\Models\Organization;
 use Webkul\Contact\Models\Person;
+use Webkul\Invoice\Models\Invoice;
 use Webkul\Lead\Models\Lead;
 use Webkul\Product\Models\Product;
 use Webkul\Quote\Models\Quote;
@@ -59,6 +60,7 @@ class AdminServiceProvider extends ServiceProvider
             'persons' => Person::class,
             'products' => Product::class,
             'quotes' => Quote::class,
+            'invoices' => Invoice::class,
             'warehouses' => Warehouse::class,
         ]);
 
